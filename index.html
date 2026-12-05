@@ -1,79 +1,101 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1746a2"><title>Study Hub</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10213d">
+<title>Study Hub</title>
 <style>
-:root{--b:#1746a2;--p:#edf3ff;--ink:#17233b;--muted:#68758d;--line:#e5eaf2}
-*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:var(--ink);font-family:Arial,sans-serif}
-header{background:linear-gradient(135deg,#1746a2,#3478e5);color:white;padding:24px 18px 27px;border-radius:0 0 24px 24px}
-header small{opacity:.85}header h1{margin:8px 0 5px;font-size:28px}header p{margin:0;opacity:.9}
-main{max-width:760px;margin:auto;padding:15px 14px 90px}.search{width:100%;padding:14px;border:1px solid var(--line);border-radius:13px;font-size:15px;background:white;margin:0 0 14px}
-h2{font-size:19px;margin:18px 2px 11px}h3{margin:8px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;min-height:110px;box-shadow:0 3px 12px #1b31500a}
-.emoji{font-size:25px}.card h3{font-size:15px}.card p{font-size:12px;color:var(--muted);margin:0}
-button{border:0;cursor:pointer;font:inherit}.action{background:var(--p);color:var(--b);padding:10px 13px;border-radius:10px;margin-top:11px;font-weight:700}
-.panel{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}.panel.active{display:block}
-.back{background:#eef2f8;color:#34435e;padding:9px 12px;border-radius:9px;margin-bottom:10px}
-.item{padding:13px 0;border-bottom:1px solid var(--line);line-height:1.55}.item:last-child{border:0}
-.item p{color:#53617a;font-size:14px;margin:5px 0}.subjects{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:10px 12px;background:#eef3ff;color:var(--b);border-radius:20px;font-size:13px;font-weight:700}
-footer{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:11px 4px calc(11px + env(safe-area-inset-bottom))}
-footer button{background:none;color:var(--muted);font-size:12px}footer b{display:block;font-size:18px;margin-bottom:3px}
-.quizopt{display:block;width:100%;text-align:left;background:#f3f6fc;padding:12px;border-radius:10px;margin:8px 0}
-.notice{background:#fff8e7;border:1px solid #f4e4b8;border-radius:12px;padding:12px;font-size:13px;line-height:1.5;color:#70531b}
-.formula{background:#f3f6fc;border-radius:9px;padding:10px;font-weight:700;overflow-wrap:anywhere}
-</style></head>
+:root{--navy:#10213d;--blue:#2457d6;--pale:#eef3ff;--ink:#17243b;--muted:#64748b;--line:#e5eaf2;--white:#fff;--green:#16865c}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#10213d,#244d91);color:white;padding:24px 18px 28px;border-radius:0 0 24px 24px}
+.top{max-width:1000px;margin:auto}.brand{font-weight:800;font-size:24px;letter-spacing:.4px}.tag{opacity:.85;font-size:13px;margin-top:3px}
+.welcome{margin-top:24px;font-size:23px;font-weight:750}.sub{opacity:.85;font-size:14px;margin-top:5px}
+main{max-width:1000px;margin:0 auto;padding:18px}
+.search{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;font-size:15px;background:white;margin:2px 0 18px}
+h2{font-size:18px;margin:18px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{border:1px solid var(--line);border-radius:15px;background:white;padding:15px;text-align:left;min-height:92px;cursor:pointer;color:var(--ink);box-shadow:0 2px 8px #14264a08}
+.tile:active{transform:scale(.99)}.emoji{font-size:23px}.tile strong{display:block;margin-top:7px;font-size:15px}.tile small{color:var(--muted);font-size:12px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pill{border:1px solid #dbe3f1;border-radius:999px;background:white;padding:9px 13px;font-size:13px;cursor:pointer}.pill.active{background:var(--navy);color:white;border-color:var(--navy)}
+.list{display:grid;gap:9px}.item{padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}.item strong{display:block;font-size:14px}.item span{font-size:12px;color:var(--muted)}
+.note{background:#fff8e7;border:1px solid #f4dfaa;color:#75530a;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;margin-top:16px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+button:focus,input:focus{outline:2px solid #8aa9ff;outline-offset:2px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.welcome{font-size:28px}}
+</style>
+</head>
 <body>
-<header><small>LEARN • PRACTISE • SUCCEED</small><h1>📘 Study Hub</h1><p>Maharashtra HSC Science • Learning prototype</p></header>
+<header><div class="top">
+  <div class="brand">📘 STUDY HUB</div><div class="tag">Learn • Practice • Achieve</div>
+  <div class="welcome">Your learning journey starts here.</div>
+  <div class="sub">School studies, board exams and entrance preparation — all in one place.</div>
+</div></header>
 <main>
-<input class="search" id="search" placeholder="Search notes, topics or sections..." oninput="filterCards()">
-<section id="home">
-<h2>Explore Study Hub</h2>
-<div class="grid" id="cards">
-<div class="card" data-search="notes chapter wise physics chemistry maths biology"><div class="emoji">📚</div><h3>Chapter-wise Notes</h3><p>Starter notes for four subjects</p><button class="action" onclick="openPanel('notes')">Open notes</button></div>
-<div class="card" data-search="previous year question papers"><div class="emoji">📝</div><h3>Previous Papers</h3><p>Board paper resource section</p><button class="action" onclick="openPanel('papers')">Open</button></div>
-<div class="card" data-search="mock tests mcq quiz"><div class="emoji">🎯</div><h3>Mock Tests</h3><p>Try sample MCQs</p><button class="action" onclick="openPanel('tests')">Start test</button></div>
-<div class="card" data-search="video lessons lectures"><div class="emoji">🎥</div><h3>Video Lessons</h3><p>Subject-wise lesson links</p><button class="action" onclick="openPanel('videos')">Open</button></div>
-<div class="card" data-search="important questions answers"><div class="emoji">⭐</div><h3>Important Questions</h3><p>Revision prompts</p><button class="action" onclick="openPanel('important')">Open</button></div>
-<div class="card" data-search="study planner timetable"><div class="emoji">🗓️</div><h3>Study Planner</h3><p>Set a daily target</p><button class="action" onclick="openPanel('planner')">Open</button></div>
-</div>
-<h2>Choose your class</h2><div class="subjects"><button class="chip" onclick="openClass('11th')">11th Science</button><button class="chip" onclick="openClass('12th HSC')">12th HSC Science</button></div>
-<h2>Subjects</h2><div class="subjects"><button class="chip" onclick="openSubject('Physics')">Physics</button><button class="chip" onclick="openSubject('Chemistry')">Chemistry</button><button class="chip" onclick="openSubject('Mathematics')">Mathematics</button><button class="chip" onclick="openSubject('Biology')">Biology</button></div>
-</section>
-<section id="detail" class="panel"><button class="back" onclick="goHome()">← Home</button><div id="detailContent"></div></section>
-<section id="profile" class="panel"><h2>About Study Hub</h2><p>Study Hub is a student learning prototype for Maharashtra HSC Science.</p><div class="notice">These are starter learning notes, not an official board publication or a guaranteed exam prediction. Check your current textbook and syllabus. More chapters, verified PDFs and videos can be added in future versions.</div></section>
+  <input id="search" class="search" type="search" placeholder="Search notes, subjects or exams..." aria-label="Search study material">
+  <h2>Choose your learning category</h2>
+  <section class="grid" id="categories">
+    <button class="tile" data-category="Class 10"><div class="emoji">🎒</div><strong>Class 10</strong><small>School & board preparation</small></button>
+    <button class="tile" data-category="Class 11"><div class="emoji">📚</div><strong>Class 11</strong><small>Build your foundation</small></button>
+    <button class="tile" data-category="Class 12"><div class="emoji">🎓</div><strong>Class 12</strong><small>Board exam preparation</small></button>
+    <button class="tile" data-category="CBSE"><div class="emoji">📖</div><strong>CBSE</strong><small>Class 10 & 12 resources</small></button>
+    <button class="tile" data-category="HSC"><div class="emoji">🏫</div><strong>State HSC</strong><small>Maharashtra & other boards</small></button>
+    <button class="tile" data-category="JEE"><div class="emoji">⚙️</div><strong>JEE</strong><small>Engineering entrance practice</small></button>
+    <button class="tile" data-category="NEET"><div class="emoji">🧬</div><strong>NEET</strong><small>Medical entrance practice</small></button>
+  </section>
+  <section class="panel">
+    <h2 style="margin-top:0">Study resources</h2>
+    <div class="pills" id="resourceTabs">
+      <button class="pill active" data-kind="all">All</button>
+      <button class="pill" data-kind="Notes">Chapter Notes</button>
+      <button class="pill" data-kind="Questions">Important Questions</button>
+      <button class="pill" data-kind="Papers">Previous Papers</button>
+      <button class="pill" data-kind="Tests">Mock Tests</button>
+      <button class="pill" data-kind="Videos">Video Lessons</button>
+      <button class="pill" data-kind="Planner">Study Planner</button>
+    </div>
+    <div id="results" class="list" style="margin-top:14px">
+      <div class="item"><strong>Choose a category to get started</strong><span>Select Class 10, 11, 12, CBSE, HSC, JEE or NEET above.</span></div>
+    </div>
+  </section>
+  <div class="note"><strong>Important:</strong> This is the Study Hub starter version. The sections are ready to organise learning resources, but complete chapter notes, verified past papers, videos and full mock tests still need to be added. Use official board/exam sources for authentic papers and syllabus updates.</div>
 </main>
-<footer><button onclick="goHome()"><b>⌂</b>Home</button><button onclick="openPanel('notes')"><b>▤</b>Notes</button><button onclick="openPanel('tests')"><b>✓</b>Tests</button><button onclick="showProfile()"><b>●</b>About</button></footer>
+<footer>Study Hub • Keep learning, keep growing</footer>
 <script>
-const notes={
-Physics:[
-["Rotational Dynamics — Starter Notes","Angular displacement (θ) is the angle turned by a rotating body. Angular velocity: ω = Δθ/Δt. Angular acceleration: α = Δω/Δt.","Torque: τ = rF sinθ. Moment of inertia depends on mass distribution about the axis. Rotational kinetic energy: K = ½Iω².","Remember: SI unit of torque is newton metre (N m); SI unit of angular velocity is rad s⁻¹."],
-["Oscillations — Starter Notes","Periodic motion repeats after equal intervals of time. Time period (T) is the time for one complete oscillation; frequency f = 1/T.","For ideal simple harmonic motion: a = −ω²x. Displacement can be written x = A sin(ωt + φ).","For a spring-mass system: T = 2π√(m/k). These formulas apply under the usual ideal SHM assumptions."]
-],
-Chemistry:[
-["Solid State — Starter Notes","A crystalline solid has a regular, repeating arrangement of particles. An amorphous solid lacks long-range regular arrangement.","For a cubic unit cell: simple cubic has 1 atom per unit cell; body-centred cubic has 2; face-centred cubic has 4.","Density relation: ρ = ZM/(a³Nₐ), where Z is particles per unit cell, M molar mass, a unit-cell edge and Nₐ Avogadro constant."],
-["Solutions — Starter Notes","A solution is a homogeneous mixture of two or more components. The component in larger amount is commonly called the solvent.","Molarity (M) = moles of solute / volume of solution in litres. Molality (m) = moles of solute / mass of solvent in kg.","Temperature can affect molarity because solution volume may change; molality is based on mass."]
-],
-Mathematics:[
-["Differentiation — Starter Notes","The derivative represents the instantaneous rate of change of a function. It is also the slope of the tangent to the curve.","Basic rules: d(c)/dx = 0; d(xⁿ)/dx = nxⁿ⁻¹; d(sin x)/dx = cos x; d(cos x)/dx = −sin x.","For u and v: d(uv)/dx = u(dv/dx) + v(du/dx). Practise identifying the function before applying a rule."],
-["Matrices — Starter Notes","A matrix is a rectangular arrangement of elements in rows and columns. Its order is written rows × columns.","Two matrices can be added only when they have the same order. Matrix multiplication AB is defined when columns of A equal rows of B.","In general, matrix multiplication is not commutative: AB need not equal BA."]
-],
-Biology:[
-["Genetics — Starter Notes","A gene is a unit of heredity and a segment of DNA associated with a functional product. Alleles are alternative forms of a gene.","Genotype describes genetic makeup; phenotype describes observable characteristics produced by genotype and environment.","In a simple monohybrid cross with complete dominance, the classic F₂ phenotypic ratio is 3:1. This is a model case, not a rule for every trait."],
-["Biotechnology — Starter Notes","Biotechnology uses organisms, cells or biological molecules to develop products and processes.","Recombinant DNA technology combines DNA from different sources. Restriction enzymes cut DNA at specific recognition sequences.","Learn the role of vectors, restriction enzymes, DNA ligase and host cells from the prescribed textbook."]
-]};
-const extra={
-papers:`<h2>Previous Year Papers</h2><p>Use this section to organise genuine Maharashtra HSC question papers by year and subject.</p><div class="notice">No official paper PDFs are bundled in this starter app. Add only papers obtained from legitimate public or authorised sources. Do not treat practice questions as actual previous-year papers.</div>`,
-videos:`<h2>Video Lessons</h2><div class="item"><b>Physics, Chemistry, Mathematics and Biology</b><p>Video links can be added chapter by chapter after checking that the source is reliable and the video matches the current syllabus.</p></div>`,
-important:`<h2>Important Questions — Practice prompts</h2><div class="item"><b>Physics</b><p>Define torque. State the relation between torque and angular acceleration for a rigid body about a fixed axis.</p></div><div class="item"><b>Chemistry</b><p>Differentiate between crystalline and amorphous solids. Define molarity and molality.</p></div><div class="item"><b>Mathematics</b><p>Find the derivative of x³ + 4x² − 5x.</p></div><div class="item"><b>Biology</b><p>Explain the terms gene, allele, genotype and phenotype.</p></div>`,
-planner:`<h2>Study Planner</h2><label>Today's study target<input id="target" class="search" style="margin-top:8px" placeholder="e.g. Physics: Oscillations"></label><button class="action" onclick="saveTarget()">Save target</button><p id="targetSaved"></p>`
+const data = {
+"Class 10":[["Notes","Chapter-wise notes for your selected board will be added here."],["Questions","Important questions with answers will be added here."],["Papers","Add authorised Class 10 board papers here."],["Tests","Practice quizzes will be added here."],["Videos","Add lesson video links here."],["Planner","Plan your daily study sessions."]],
+"Class 11":[["Notes","Chapter-wise Class 11 notes will be added here."],["Questions","Important questions with answers will be added here."],["Papers","Add authorised Class 11 papers here."],["Tests","Practice quizzes will be added here."],["Videos","Add lesson video links here."],["Planner","Plan your daily study sessions."]],
+"Class 12":[["Notes","Chapter-wise Class 12 notes will be added here."],["Questions","Board-focused important questions will be added here."],["Papers","Add authorised Class 12 board papers here."],["Tests","Practice quizzes will be added here."],["Videos","Add lesson video links here."],["Planner","Plan your daily study sessions."]],
+"CBSE":[["Notes","CBSE-aligned chapter notes will be added here."],["Questions","CBSE practice questions will be added here."],["Papers","Add official CBSE sample and past papers here."],["Tests","CBSE practice quizzes will be added here."],["Videos","Add lesson video links here."],["Planner","Plan your daily study sessions."]],
+"HSC":[["Notes","State-board chapter notes will be added here."],["Questions","Board-focused important questions will be added here."],["Papers","Add authorised State HSC papers here."],["Tests","State-board practice quizzes will be added here."],["Videos","Add lesson video links here."],["Planner","Plan your daily study sessions."]],
+"JEE":[["Notes","JEE Physics, Chemistry and Mathematics notes will be added here."],["Questions","Topic-wise JEE practice questions will be added here."],["Papers","Add official JEE question papers here."],["Tests","JEE mock tests will be added here."],["Videos","Add lesson video links here."],["Planner","Plan your JEE preparation."]],
+"NEET":[["Notes","NEET Biology, Physics and Chemistry notes will be added here."],["Questions","Topic-wise NEET practice questions will be added here."],["Papers","Add official NEET question papers here."],["Tests","NEET mock tests will be added here."],["Videos","Add lesson video links here."],["Planner","Plan your NEET preparation."]]
 };
-function openPanel(key){document.getElementById('home').style.display='none';document.getElementById('profile').classList.remove('active');document.getElementById('detail').classList.add('active');document.getElementById('detailContent').innerHTML=extra[key]||'<h2>Chapter-wise Notes</h2>'+Object.keys(notes).map(s=>`<div class="item"><button class="action" onclick="openSubject('${s}')">${s}</button></div>`).join('');window.scrollTo(0,0)}
-function openSubject(s){document.getElementById('home').style.display='none';document.getElementById('profile').classList.remove('active');document.getElementById('detail').classList.add('active');let arr=notes[s]||[];document.getElementById('detailContent').innerHTML=`<button class="back" onclick="openPanel('notes')">← Subjects</button><h2>${s} Notes</h2>`+arr.map(n=>`<div class="item"><h3>${n[0]}</h3><p>${n[1]}</p><p>${n[2]}</p><p>${n[3]}</p></div>`).join('');window.scrollTo(0,0)}
-function openClass(c){openPanel('notes');document.getElementById('detailContent').innerHTML=`<h2>${c} Science</h2><p>Subject notes are currently starter samples. More chapters will be added in later versions.</p><div class="subjects"><button class="chip" onclick="openSubject('Physics')">Physics</button><button class="chip" onclick="openSubject('Chemistry')">Chemistry</button><button class="chip" onclick="openSubject('Mathematics')">Mathematics</button><button class="chip" onclick="openSubject('Biology')">Biology</button></div>`}
-function goHome(){document.getElementById('detail').classList.remove('active');document.getElementById('profile').classList.remove('active');document.getElementById('home').style.display='block';window.scrollTo(0,0)}
-function showProfile(){document.getElementById('home').style.display='none';document.getElementById('detail').classList.remove('active');document.getElementById('profile').classList.add('active')}
-function filterCards(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#cards .card').forEach(c=>c.style.display=c.dataset.search.includes(q)?'block':'none')}
-function saveTarget(){document.getElementById('targetSaved').textContent='Target saved for this session: '+(document.getElementById('target').value||'No target entered')}
-</script></body></html>
+let selected="";let kind="all";
+const results=document.getElementById("results");
+function render(){
+  const q=document.getElementById("search").value.toLowerCase().trim();
+  let rows=[];
+  Object.entries(data).forEach(([cat,items])=>{
+    if(selected && cat!==selected)return;
+    items.forEach(([k,desc])=>{
+      if(kind!=="all"&&kind!==k)return;
+      const title=cat+" — "+(k==="Notes"?"Chapter Notes":k==="Questions"?"Important Questions":k==="Papers"?"Previous Papers":k==="Tests"?"Mock Tests":k==="Videos"?"Video Lessons":"Study Planner");
+      if(!q||title.toLowerCase().includes(q)||desc.toLowerCase().includes(q))rows.push({title,desc});
+    });
+  });
+  results.innerHTML=rows.length?rows.map(x=>`<div class="item"><strong>${x.title}</strong><span>${x.desc}</span></div>`).join(""):'<div class="item"><strong>No matching section</strong><span>Try another search or category.</span></div>';
+}
+document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{
+ selected=b.dataset.category;
+ document.querySelectorAll("[data-category]").forEach(x=>x.style.borderColor=x===b?"#2457d6":"");
+ render();
+}));
+document.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>{
+ kind=b.dataset.kind;
+ document.querySelectorAll("[data-kind]").forEach(x=>x.classList.toggle("active",x===b));
+ render();
+}));
+document.getElementById("search").addEventListener("input",render);
+</script>
+</body></html>
