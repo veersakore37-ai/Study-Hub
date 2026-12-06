@@ -2,100 +2,83 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10213d">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Study Hub</title>
 <style>
-:root{--navy:#10213d;--blue:#2457d6;--pale:#eef3ff;--ink:#17243b;--muted:#64748b;--line:#e5eaf2;--white:#fff;--green:#16865c}
-*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:linear-gradient(135deg,#10213d,#244d91);color:white;padding:24px 18px 28px;border-radius:0 0 24px 24px}
-.top{max-width:1000px;margin:auto}.brand{font-weight:800;font-size:24px;letter-spacing:.4px}.tag{opacity:.85;font-size:13px;margin-top:3px}
-.welcome{margin-top:24px;font-size:23px;font-weight:750}.sub{opacity:.85;font-size:14px;margin-top:5px}
-main{max-width:1000px;margin:0 auto;padding:18px}
-.search{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;font-size:15px;background:white;margin:2px 0 18px}
-h2{font-size:18px;margin:18px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.tile{border:1px solid var(--line);border-radius:15px;background:white;padding:15px;text-align:left;min-height:92px;cursor:pointer;color:var(--ink);box-shadow:0 2px 8px #14264a08}
-.tile:active{transform:scale(.99)}.emoji{font-size:23px}.tile strong{display:block;margin-top:7px;font-size:15px}.tile small{color:var(--muted);font-size:12px}
-.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
-.pills{display:flex;flex-wrap:wrap;gap:8px}.pill{border:1px solid #dbe3f1;border-radius:999px;background:white;padding:9px 13px;font-size:13px;cursor:pointer}.pill.active{background:var(--navy);color:white;border-color:var(--navy)}
-.list{display:grid;gap:9px}.item{padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}.item strong{display:block;font-size:14px}.item span{font-size:12px;color:var(--muted)}
-.note{background:#fff8e7;border:1px solid #f4dfaa;color:#75530a;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;margin-top:16px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
-button:focus,input:focus{outline:2px solid #8aa9ff;outline-offset:2px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.welcome{font-size:28px}}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#18243b;font-family:Arial,sans-serif}
+header{background:linear-gradient(130deg,#173a91,#3979ee);color:#fff;padding:25px 18px}
+header h1{margin:0 0 6px;font-size:29px}header p{margin:0;opacity:.93}
+main{max-width:950px;margin:auto;padding:16px}.panel,.item{background:#fff;border:1px solid #e1e7f1;border-radius:16px;padding:16px;margin:12px 0}
+select,input{width:100%;padding:13px;border:1px solid #d5deec;border-radius:11px;font-size:16px;margin:6px 0 12px;background:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+button{border:0;border-radius:22px;padding:11px 15px;background:#e8efff;color:#21499e;font-weight:700;font-size:14px}
+button.active{background:#172b4d;color:white}.item h3{margin:7px 0}.kind{font-size:12px;font-weight:bold;color:#285bd1;letter-spacing:.4px}
+.item p{line-height:1.55;margin:8px 0}.answer{background:#f0f5ff;padding:11px;border-radius:10px;margin-top:10px}
+.note{color:#58677e;font-size:13px;line-height:1.5}.empty{padding:18px;background:#fff;border-radius:12px}
+footer{text-align:center;padding:22px;color:#65738a;font-size:13px}
 </style>
 </head>
 <body>
-<header><div class="top">
-  <div class="brand">📘 STUDY HUB</div><div class="tag">Learn • Practice • Achieve</div>
-  <div class="welcome">Your learning journey starts here.</div>
-  <div class="sub">School studies, board exams and entrance preparation — all in one place.</div>
-</div></header>
+<header><h1>📚 Study Hub</h1><p>Notes • Important Questions • Practice • Revision</p></header>
 <main>
-  <input id="search" class="search" type="search" placeholder="Search notes, subjects or exams..." aria-label="Search study material">
-  <h2>Choose your learning category</h2>
-  <section class="grid" id="categories">
-    <button class="tile" data-category="Class 10"><div class="emoji">🎒</div><strong>Class 10</strong><small>School & board preparation</small></button>
-    <button class="tile" data-category="Class 11"><div class="emoji">📚</div><strong>Class 11</strong><small>Build your foundation</small></button>
-    <button class="tile" data-category="Class 12"><div class="emoji">🎓</div><strong>Class 12</strong><small>Board exam preparation</small></button>
-    <button class="tile" data-category="CBSE"><div class="emoji">📖</div><strong>CBSE</strong><small>Class 10 & 12 resources</small></button>
-    <button class="tile" data-category="HSC"><div class="emoji">🏫</div><strong>State HSC</strong><small>Maharashtra & other boards</small></button>
-    <button class="tile" data-category="JEE"><div class="emoji">⚙️</div><strong>JEE</strong><small>Engineering entrance practice</small></button>
-    <button class="tile" data-category="NEET"><div class="emoji">🧬</div><strong>NEET</strong><small>Medical entrance practice</small></button>
-  </section>
-  <section class="panel">
-    <h2 style="margin-top:0">Study resources</h2>
-    <div class="pills" id="resourceTabs">
-      <button class="pill active" data-kind="all">All</button>
-      <button class="pill" data-kind="Notes">Chapter Notes</button>
-      <button class="pill" data-kind="Questions">Important Questions</button>
-      <button class="pill" data-kind="Papers">Previous Papers</button>
-      <button class="pill" data-kind="Tests">Mock Tests</button>
-      <button class="pill" data-kind="Videos">Video Lessons</button>
-      <button class="pill" data-kind="Planner">Study Planner</button>
-    </div>
-    <div id="results" class="list" style="margin-top:14px">
-      <div class="item"><strong>Choose a category to get started</strong><span>Select Class 10, 11, 12, CBSE, HSC, JEE or NEET above.</span></div>
-    </div>
-  </section>
-  <div class="note"><strong>Important:</strong> This is the Study Hub starter version. The sections are ready to organise learning resources, but complete chapter notes, verified past papers, videos and full mock tests still need to be added. Use official board/exam sources for authentic papers and syllabus updates.</div>
+<section class="panel">
+  <b>Select your course</b>
+  <select id="course">
+    <option>Class 10 Science</option>
+    <option>Class 11 Science</option>
+    <option selected>Class 12 Maharashtra HSC Science</option>
+    <option>CBSE Science</option>
+    <option>JEE Practice</option>
+    <option>NEET Practice</option>
+  </select>
+  <input id="search" placeholder="Search a topic, chapter or question..." />
+  <div class="tabs" id="tabs">
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="notes">Chapter Notes</button>
+    <button data-filter="qa">Important Q&amp;A</button>
+    <button data-filter="mcq">MCQs</button>
+    <button data-filter="planner">Study Planner</button>
+  </div>
+  <div class="note">Starter learning pack. This is not a complete board syllabus or an official previous-year paper. Always follow your current textbook and official syllabus.</div>
+</section>
+<div id="results"></div>
+<footer>Study Hub • Learning material will be expanded chapter by chapter.</footer>
 </main>
-<footer>Study Hub • Keep learning, keep growing</footer>
 <script>
-const data = {
-"Class 10":[["Notes","Chapter-wise notes for your selected board will be added here."],["Questions","Important questions with answers will be added here."],["Papers","Add authorised Class 10 board papers here."],["Tests","Practice quizzes will be added here."],["Videos","Add lesson video links here."],["Planner","Plan your daily study sessions."]],
-"Class 11":[["Notes","Chapter-wise Class 11 notes will be added here."],["Questions","Important questions with answers will be added here."],["Papers","Add authorised Class 11 papers here."],["Tests","Practice quizzes will be added here."],["Videos","Add lesson video links here."],["Planner","Plan your daily study sessions."]],
-"Class 12":[["Notes","Chapter-wise Class 12 notes will be added here."],["Questions","Board-focused important questions will be added here."],["Papers","Add authorised Class 12 board papers here."],["Tests","Practice quizzes will be added here."],["Videos","Add lesson video links here."],["Planner","Plan your daily study sessions."]],
-"CBSE":[["Notes","CBSE-aligned chapter notes will be added here."],["Questions","CBSE practice questions will be added here."],["Papers","Add official CBSE sample and past papers here."],["Tests","CBSE practice quizzes will be added here."],["Videos","Add lesson video links here."],["Planner","Plan your daily study sessions."]],
-"HSC":[["Notes","State-board chapter notes will be added here."],["Questions","Board-focused important questions will be added here."],["Papers","Add authorised State HSC papers here."],["Tests","State-board practice quizzes will be added here."],["Videos","Add lesson video links here."],["Planner","Plan your daily study sessions."]],
-"JEE":[["Notes","JEE Physics, Chemistry and Mathematics notes will be added here."],["Questions","Topic-wise JEE practice questions will be added here."],["Papers","Add official JEE question papers here."],["Tests","JEE mock tests will be added here."],["Videos","Add lesson video links here."],["Planner","Plan your JEE preparation."]],
-"NEET":[["Notes","NEET Biology, Physics and Chemistry notes will be added here."],["Questions","Topic-wise NEET practice questions will be added here."],["Papers","Add official NEET question papers here."],["Tests","NEET mock tests will be added here."],["Videos","Add lesson video links here."],["Planner","Plan your NEET preparation."]]
-};
-let selected="";let kind="all";
-const results=document.getElementById("results");
+const resources=[
+{course:"Class 12 Maharashtra HSC Science",type:"notes",subject:"Physics",title:"Rotational Dynamics — Quick Notes",body:"Angular displacement (θ) is the angle through which a body rotates. Angular velocity: ω = dθ/dt. Angular acceleration: α = dω/dt. Torque: τ = rF sinθ. Moment of inertia depends on the mass and its distribution about the axis."},
+{course:"Class 12 Maharashtra HSC Science",type:"qa",subject:"Physics",title:"Define torque and write its SI unit.",body:"Torque is the turning effect of a force about an axis. Its magnitude is τ = rF sinθ. SI unit: newton metre (N m)."},
+{course:"Class 12 Maharashtra HSC Science",type:"mcq",subject:"Physics",title:"The SI unit of angular velocity is:",body:"A) m/s   B) rad/s   C) N m   D) kg m²",answer:"Correct answer: B) rad/s"},
+{course:"Class 12 Maharashtra HSC Science",type:"notes",subject:"Chemistry",title:"Solid State — Quick Notes",body:"Crystalline solids have a regular repeating arrangement of particles. A unit cell is the smallest repeating portion of a crystal lattice. Common cubic unit cells are simple cubic, body-centred cubic and face-centred cubic."},
+{course:"Class 12 Maharashtra HSC Science",type:"qa",subject:"Chemistry",title:"What is a unit cell?",body:"A unit cell is the smallest repeating structural portion of a crystal lattice which, when repeated in three dimensions, forms the complete crystal."},
+{course:"Class 12 Maharashtra HSC Science",type:"mcq",subject:"Chemistry",title:"Which type of solid has a regular repeating arrangement?",body:"A) Amorphous   B) Crystalline   C) Glass only   D) Liquid",answer:"Correct answer: B) Crystalline"},
+{course:"Class 12 Maharashtra HSC Science",type:"notes",subject:"Mathematics",title:"Differentiation — Basic Rules",body:"For a constant c, d(c)/dx = 0. For xⁿ, d(xⁿ)/dx = n xⁿ⁻¹. For a sum, differentiate each term separately: d(u+v)/dx = du/dx + dv/dx."},
+{course:"Class 12 Maharashtra HSC Science",type:"mcq",subject:"Mathematics",title:"Differentiate y = x³.",body:"A) x²   B) 2x   C) 3x²   D) 3x",answer:"Correct answer: C) 3x²"},
+{course:"Class 12 Maharashtra HSC Science",type:"notes",subject:"Biology",title:"Genetics — Basic Terms",body:"A gene is a unit of heredity. Alleles are alternative forms of a gene. Genotype refers to genetic constitution; phenotype refers to observable characteristics."},
+{course:"Class 12 Maharashtra HSC Science",type:"mcq",subject:"Biology",title:"Alternative forms of a gene are called:",body:"A) Tissues   B) Alleles   C) Organs   D) Enzymes",answer:"Correct answer: B) Alleles"},
+{course:"Class 11 Science",type:"notes",subject:"Physics",title:"Units and Measurements",body:"A physical quantity is expressed using a numerical value and a unit. SI base units include metre (m), kilogram (kg), second (s), ampere (A), kelvin (K), mole (mol) and candela (cd)."},
+{course:"Class 11 Science",type:"qa",subject:"Physics",title:"What is a physical quantity?",body:"A physical quantity is a property that can be measured and expressed by a number and a unit."},
+{course:"Class 11 Science",type:"mcq",subject:"Physics",title:"The SI unit of force is:",body:"A) Joule   B) Watt   C) Newton   D) Pascal",answer:"Correct answer: C) Newton"},
+{course:"Class 11 Science",type:"notes",subject:"Chemistry",title:"Mole Concept — Starter Notes",body:"One mole contains approximately 6.022 × 10²³ elementary entities. The number 6.022 × 10²³ mol⁻¹ is Avogadro's constant. Amount of substance is measured in moles."},
+{course:"Class 10 Science",type:"notes",subject:"Science",title:"Chemical Reactions — Starter Notes",body:"A chemical reaction converts reactants into products. A balanced chemical equation has the same number of atoms of each element on both sides, in accordance with conservation of mass."},
+{course:"Class 10 Science",type:"qa",subject:"Science",title:"Why should a chemical equation be balanced?",body:"It must be balanced to obey the law of conservation of mass: atoms are neither created nor destroyed in a chemical reaction."},
+{course:"Class 10 Science",type:"mcq",subject:"Science",title:"Which gas is commonly released when an acid reacts with a metal?",body:"A) Oxygen   B) Hydrogen   C) Nitrogen   D) Carbon dioxide",answer:"Correct answer: B) Hydrogen"},
+{course:"CBSE Science",type:"notes",subject:"Physics",title:"Motion — Distance and Displacement",body:"Distance is the total path length travelled. Displacement is the change in position in a specified direction. Average speed = total distance / total time."},
+{course:"JEE Practice",type:"notes",subject:"Physics",title:"Dimensional Analysis",body:"Dimensions express a physical quantity in terms of fundamental quantities such as mass (M), length (L) and time (T). Acceleration has dimensions [LT⁻²]."},
+{course:"JEE Practice",type:"mcq",subject:"Physics",title:"Dimensions of acceleration are:",body:"A) [LT⁻¹]   B) [LT⁻²]   C) [L²T⁻²]   D) [T⁻²]",answer:"Correct answer: B) [LT⁻²]"},
+{course:"NEET Practice",type:"notes",subject:"Biology",title:"Cell — Basic Notes",body:"The cell is the basic structural and functional unit of life. Cells may be prokaryotic or eukaryotic. Eukaryotic cells contain a membrane-bound nucleus."},
+{course:"NEET Practice",type:"mcq",subject:"Biology",title:"The basic structural and functional unit of life is:",body:"A) Tissue   B) Organ   C) Cell   D) Organ system",answer:"Correct answer: C) Cell"},
+{course:"Class 12 Maharashtra HSC Science",type:"planner",subject:"Study Planner",title:"Daily Science Study Routine",body:"1. Revise one Physics concept. 2. Solve five textbook problems. 3. Revise one Chemistry concept. 4. Practise ten MCQs across subjects. 5. Review mistakes and write doubts to ask your teacher."}
+];
+let filter="all";
+const course=document.getElementById("course"),search=document.getElementById("search"),results=document.getElementById("results");
 function render(){
-  const q=document.getElementById("search").value.toLowerCase().trim();
-  let rows=[];
-  Object.entries(data).forEach(([cat,items])=>{
-    if(selected && cat!==selected)return;
-    items.forEach(([k,desc])=>{
-      if(kind!=="all"&&kind!==k)return;
-      const title=cat+" — "+(k==="Notes"?"Chapter Notes":k==="Questions"?"Important Questions":k==="Papers"?"Previous Papers":k==="Tests"?"Mock Tests":k==="Videos"?"Video Lessons":"Study Planner");
-      if(!q||title.toLowerCase().includes(q)||desc.toLowerCase().includes(q))rows.push({title,desc});
-    });
-  });
-  results.innerHTML=rows.length?rows.map(x=>`<div class="item"><strong>${x.title}</strong><span>${x.desc}</span></div>`).join(""):'<div class="item"><strong>No matching section</strong><span>Try another search or category.</span></div>';
+ const term=search.value.trim().toLowerCase();
+ const list=resources.filter(r=>r.course===course.value&&(filter==="all"||r.type===filter)&&(`${r.subject} ${r.title} ${r.body}`).toLowerCase().includes(term));
+ results.innerHTML=list.length?list.map(r=>`<article class="item"><div class="kind">${r.subject} • ${r.type==="qa"?"IMPORTANT QUESTION":r.type.toUpperCase()}</div><h3>${r.title}</h3><p>${r.body}</p>${r.answer?`<div class="answer"><b>${r.answer}</b></div>`:""}</article>`).join(""):'<div class="empty">No starter item in this section yet. More material will be added in future updates.</div>';
 }
-document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{
- selected=b.dataset.category;
- document.querySelectorAll("[data-category]").forEach(x=>x.style.borderColor=x===b?"#2457d6":"");
- render();
-}));
-document.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>{
- kind=b.dataset.kind;
- document.querySelectorAll("[data-kind]").forEach(x=>x.classList.toggle("active",x===b));
- render();
-}));
-document.getElementById("search").addEventListener("input",render);
+document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;render()}));
+course.addEventListener("change",render);search.addEventListener("input",render);render();
 </script>
-</body></html>
+</body>
+</html>
